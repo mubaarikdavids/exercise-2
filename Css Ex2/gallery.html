@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Html/Css Exercise 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="landscapes">Landscapes</button>
+        <button class="filter-btn" data-filter="portraits">Portraits</button>
+        <button class="filter-btn" data-filter="architecture">Architecture</button>
+    </div>
+    <div class="gallery">
+        <div class="card" data-category="landscapes">
+            <img src="https://thumbs.dreamstime.com/b/idyllic-summer-landscape-clear-mountain-lake-alps-45054687.jpg" alt="Landscape 1">
+            <h3>Landscape 1</h3>
+            <span class="category">Landscapes</span>
+            <div class="overlay">
+                <p>Beautiful landscape description 1.</p>
+            </div>
+        </div>
+        <div class="card" data-category="landscapes">
+            <img src="https://img.freepik.com/free-photo/lavender-field-sunset-near-valensole_268835-3910.jpg?semt=ais_hybrid&w=740&q=80" alt="Landscape 2">
+            <h3>Landscape 2</h3>
+            <span class="category">Landscapes</span>
+            <div class="overlay">
+                <p>Beautiful landscape description 2.</p>
+            </div>
+        </div>
+        <div class="card" data-category="landscapes">
+            <img src="https://images.stockcake.com/public/8/8/9/889c1161-ac90-403a-b63f-23d708e67520_large/sunset-mountain-landscape-stockcake.jpg" alt="Landscape 3">
+            <h3>Landscape 3</h3>
+            <span class="category">Landscapes</span>
+            <div class="overlay">
+                <p>Beautiful landscape description 3.</p>
+            </div>
+        </div>
+        <div class="card" data-category="landscapes">
+            <img src="https://thumbs.dreamstime.com/b/spring-summer-landscape-blue-sky-clouds-river-boat-green-trees-narew-countryside-grass-poland-water-leaves-58070004.jpg" alt="Landscape 4">
+            <h3>Landscape 4</h3>
+            <span class="category">Landscapes</span>
+            <div class="overlay">
+                <p>Beautiful landscape description 4.</p>
+            </div>
+        </div>
+        <div class="card" data-category="portraits">
+            <img src="baarikpic.png" alt="Portrait 1">
+            <h3>Portrait 1</h3>
+            <span class="category">Portraits</span>
+            <div class="overlay">
+                <p>Stunning portrait description 1.</p>
+            </div>
+        </div>
+        <div class="card" data-category="portraits">
+            <img src="https://i0.wp.com/nmwa.org/wp-content/uploads/2020/01/1997.166-GAP.jpg?fit=800%2C999999&quality=80&format=webp" alt="Portrait 2">
+            <h3>Portrait 2</h3>
+            <span class="category">Portraits</span>
+            <div class="overlay">
+                <p>Stunning portrait description 2.</p>
+            </div>
+        </div>
+        <div class="card" data-category="portraits">
+            <img src="https://wallpapercave.com/wp/wp11568356.png" alt="Portrait 3">
+            <h3>Portrait 3</h3>
+            <span class="category">Portraits</span>
+            <div class="overlay">
+                <p>Stunning portrait description 3.</p>
+            </div>
+        </div>
+        <div class="card" data-category="portraits">
+            <img src="https://seattleartistleague.com/wp-content/uploads/2021/02/800px-thumbnail.jpg" alt="Portrait 4">
+            <h3>Portrait 4</h3>
+            <span class="category">Portraits</span>
+            <div class="overlay">
+                <p>Stunning portrait description 4.</p>
+            </div>
+        </div>
+        <div class="card" data-category="architecture">
+            <img src="https://hgtvhome.sndimg.com/content/dam/images/hgtv/fullset/2014/12/17/1/Teresa-Ryback_Contemporary-West-Coast-Exterior.jpg.rend.hgtvcom.1280.1280.85.suffix/1418836105562.webp" alt="Architecture 1">
+            <h3>Architecture 1</h3>
+            <span class="category">Architecture</span>
+            <div class="overlay">
+                <p>Impressive architecture description 1.</p>
+            </div>
+        </div>
+        <div class="card" data-category="architecture">
+            <img src="https://illustrarch.com/wp-content/uploads/2025/02/Modern-Architecture-2-1024x771.jpg" alt="Architecture 2">
+            <h3>Architecture 2</h3>
+            <span class="category">Architecture</span>
+            <div class="overlay">
+                <p>Impressive architecture description 2.</p>
+            </div>
+        </div>
+        <div class="card" data-category="architecture">
+            <img src="https://cdn.bluent.com/images/contemporary-architecture-1.webp" alt="Architecture 3">
+            <h3>Architecture 3</h3>
+            <span class="category">Architecture</span>
+            <div class="overlay">
+                <p>Impressive architecture description 3.</p>
+            </div>
+        </div>
+        <div class="card" data-category="architecture">
+            <img src="https://www.thespruce.com/thmb/Ud2F3eVm8Nqe0sSPQFawABEgmtA=/3024x0/filters:no_upscale():max_bytes(150000):strip_icc()/pixasquare-4ojhpgKpS68-unsplash-ca4afd459306430ab50c2cc32ce2715d.jpg" alt="Architecture 4">
+            <h3>Architecture 4</h3>
+            <span class="category">Architecture</span>
+            <div class="overlay">
+                <p>Impressive architecture description 4.</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.getAttribute('data-filter');
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                cards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
